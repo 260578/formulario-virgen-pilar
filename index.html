@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valoración - Virgen del Pilar</title>
+
+  <!-- Google Fonts: Playfair Display para títulos e Inter para textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Contenedor general -->
+  <div class="form-container animate">
+
+    <!-- Encabezado -->
+    <header class="form-header">
+      <h1>Formulario Virgen del Pilar</h1>
+      <p>Tu opinión es fundamental para ayudarnos a seguir mejorando. Por favor, valora del 1 al 10 los siguientes
+        aspectos de tu visita.</p>
+    </header>
+
+    <!-- Formulario. EL "action" SE DEBE ACTUALIZAR CON EL LINK DE FORMSPREE -->
+    <form id="evaluationForm" action="https://formspree.io/f/mlgpjwjd" method="POST">
+
+      <div class="categories-grid">
+        <!-- Limpieza -->
+        <div class="category-item">
+          <label>Limpieza</label>
+          <div class="rating-group" data-for="limpieza">
+            <!-- Se generan dinámicamente o los ponemos a mano. Mejor en HTML para accesibilidad y usabilidad simple -->
+            <script>
+              for (let i = 1; i <= 10; i++) {
+                document.write(`<label class="rating-btn">
+                  <input type="radio" name="limpieza" value="${i}" required>
+                  <span>${i}</span>
+                </label>`);
+              }
+            </script>
+          </div>
+        </div>
+
+        <!-- Atención -->
+        <div class="category-item">
+          <label>Atención</label>
+          <div class="rating-group" data-for="atencion">
+            <script>
+              for (let i = 1; i <= 10; i++) {
+                document.write(`<label class="rating-btn">
+                  <input type="radio" name="atencion" value="${i}" required>
+                  <span>${i}</span>
+                </label>`);
+              }
+            </script>
+          </div>
+        </div>
+
+        <!-- Profesionalidad -->
+        <div class="category-item">
+          <label>Profesionalidad</label>
+          <div class="rating-group" data-for="profesionalidad">
+            <script>
+              for (let i = 1; i <= 10; i++) {
+                document.write(`<label class="rating-btn">
+                  <input type="radio" name="profesionalidad" value="${i}" required>
+                  <span>${i}</span>
+                </label>`);
+              }
+            </script>
+          </div>
+        </div>
+
+        <!-- Trato -->
+        <div class="category-item">
+          <label>Trato</label>
+          <div class="rating-group" data-for="trato">
+            <script>
+              for (let i = 1; i <= 10; i++) {
+                document.write(`<label class="rating-btn">
+                  <input type="radio" name="trato" value="${i}" required>
+                  <span>${i}</span>
+                </label>`);
+              }
+            </script>
+          </div>
+        </div>
+
+        <!-- Tiempo de espera -->
+        <div class="category-item">
+          <label>Tiempo de espera</label>
+          <div class="rating-group" data-for="espera">
+            <script>
+              for (let i = 1; i <= 10; i++) {
+                document.write(`<label class="rating-btn">
+                  <input type="radio" name="espera" value="${i}" required>
+                  <span>${i}</span>
+                </label>`);
+              }
+            </script>
+          </div>
+        </div>
+
+        <!-- Calidad del tratamiento -->
+        <div class="category-item">
+          <label>Calidad del tratamiento</label>
+          <div class="rating-group" data-for="calidad">
+            <script>
+              for (let i = 1; i <= 10; i++) {
+                document.write(`<label class="rating-btn">
+                  <input type="radio" name="calidad" value="${i}" required>
+                  <span>${i}</span>
+                </label>`);
+              }
+            </script>
+          </div>
+        </div>
+      </div>
+
+      <!-- Área de sugerencias -->
+      <div class="comments-section">
+        <label for="comentarios">Más comentarios o sugerencias (Opcional)</label>
+        <textarea id="comentarios" name="comentarios" placeholder="Cuéntanos más sobre tu experiencia..."></textarea>
+      </div>
+
+      <!-- Botón de envío -->
+      <div class="submit-section">
+        <button type="submit" class="btn btn-primary" id="submitBtn">Enviar Valoración</button>
+      </div>
+
+      <!-- Mensajes de feedback -->
+      <p id="formStatus" class="form-status"></p>
+    </form>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
