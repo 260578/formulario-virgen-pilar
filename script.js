@@ -22,67 +22,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Interceptar el envío del formulario para validaciones extras si se desea
-  form.addEventListener('submit', function(e) {
-    // Para que Formspree controle la pantalla de éxito por defecto
-    // podemos dejar que fluya normal.
-    // Si queremos capturar via AJAX y mostrar éxito en la misma página:
-    
-    e.preventDefault(); // Comentar esta línea si deseas el redireccionamiento típico de Formspree
-
-    // Validar que todas las categorías tengan nota (el requerido en HTML5 ya lo hace pero por si acaso)
+  // Validar y dejar enviar de forma nativa a Formspree
+  form.addEventListener('submit', function (e) {
     const formData = new FormData(form);
     const names = ['limpieza', 'atencion', 'profesionalidad', 'trato', 'espera', 'calidad'];
-    
+
     for (let name of names) {
       if (!formData.get(name)) {
+        e.preventDefault(); // Detenemos el envío solo si faltan datos
         statusMsg.textContent = 'Por favor, puntúa todas las categorías antes de enviar.';
         statusMsg.className = 'form-status error';
         return;
       }
     }
 
-    submitBtn.disabled = true;
+    // Si todo está bien, permitimos que el formulario se envíe de forma nativa
+    // Formspree se encargará de redirigir a su página de "Gracias".
     submitBtn.textContent = 'Enviando...';
-    statusMsg.textContent = '';
-    statusMsg.className = 'form-status';
-
-    // Enviar vía fetch a Formspree (AJAX)
-    fetch(form.action, {
-      method: 'POST',
-      body: formData,
-      headers: {
-        'Accept': 'application/json'
-      }
-    }).then(response => {
-      if (response.ok) {
-        statusMsg.textContent = '¡Gracias por tu valoración! Tus respuestas han sido enviadas.';
-        statusMsg.className = 'form-status success';
-        form.reset();
-        
-        // Reset scale de spans
-        document.querySelectorAll('span').forEach(s => s.style.transform = '');
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Enviar Valoración';
-      } else {
-        // Formspree puede devolver error en JSON
-        response.json().then(data => {
-          if (Object.hasOwn(data, 'errors')) {
-            statusMsg.textContent = data["errors"].map(error => error["message"]).join(", ");
-          } else {
-            statusMsg.textContent = 'Oops! Hubo un problema al enviar tu valoración.';
-          }
-          statusMsg.className = 'form-status error';
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar Valoración';
-        })
-      }
-    }).catch(error => {
-      statusMsg.textContent = 'Oops! Ocurrió un error. Comprueba tu conexión.';
-      statusMsg.className = 'form-status error';
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar Valoración';
-    });
   });
 });
